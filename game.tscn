@@ -1,0 +1,129 @@
+[gd_scene format=3 uid="uid://c6md6b5rt2tv6"]
+
+[ext_resource type="Texture2D" uid="uid://vr4xj2jx8hij" path="res://icon.svg" id="1_80nbo"]
+[ext_resource type="Script" uid="uid://cnhd8mhq4bek5" path="res://game.gd" id="1_e2o6t"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_feb5d"]
+size = Vector2(129, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_e2o6t"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_80nbo")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="Animation" id="Animation_feb5d"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_e2o6t"]
+resource_name = "idle"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_fc0e3"]
+resource_name = "move_left"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(1),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [-0.2617993877991494]
+}
+
+[sub_resource type="Animation" id="Animation_7jktm"]
+resource_name = "move_right"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(1),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.2617993877991494]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ryrav"]
+_data = {
+&"RESET": SubResource("Animation_feb5d"),
+&"idle": SubResource("Animation_e2o6t"),
+&"move_left": SubResource("Animation_fc0e3"),
+&"move_right": SubResource("Animation_7jktm")
+}
+
+[node name="Node2D" type="Node2D" unique_id=1514028446]
+script = ExtResource("1_e2o6t")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1923529180]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1786599548]
+position = Vector2(81.5, 95)
+shape = SubResource("RectangleShape2D_feb5d")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Area2D" unique_id=1192346843]
+position = Vector2(81.5, 95)
+sprite_frames = SubResource("SpriteFrames_e2o6t")
+frame_progress = 0.15853143
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Area2D" unique_id=1992055191]
+libraries/ = SubResource("AnimationLibrary_ryrav")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2102043040]
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=714897154]
+offset_right = 163.0
+offset_bottom = 30.0
+color = Color(1, 1, 1, 0)
+
+[node name="Control" type="Control" parent="CanvasLayer/ColorRect" unique_id=730102403]
+z_index = 1
+anchors_preset = 0
+offset_left = 138.0
+offset_top = 6.0
+offset_right = 158.0
+offset_bottom = 26.0
+
+[node name="CloseButton" type="Button" parent="CanvasLayer/ColorRect/Control" unique_id=706623878]
+z_index = 1
+layout_mode = 0
+offset_right = 20.0
+offset_bottom = 20.0
+
+[connection signal="input_event" from="Area2D" to="." method="_on_area_2d_input_event"]
+[connection signal="mouse_entered" from="CanvasLayer/ColorRect/Control/CloseButton" to="." method="_show_button"]
+[connection signal="mouse_exited" from="CanvasLayer/ColorRect/Control/CloseButton" to="." method="_hide_button"]
+[connection signal="pressed" from="CanvasLayer/ColorRect/Control/CloseButton" to="." method="_on_close_button_pressed"]

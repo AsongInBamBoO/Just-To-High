@@ -1,0 +1,13 @@
+# Godot 4+ 标准忽略文件
+.godot/          # 本地缓存和临时文件，每个电脑都不一样
+*.translation    # 从CSV生成的翻译文件
+
+# 操作系统相关垃圾文件
+.DS_Store                # macOS 系统文件
+Thumbs.db                # Windows 系统文件
+*.bak, *.backup, *.old   # 常见的备份文件
+
+# 导出的游戏文件（体积巨大，绝对不要上传！）
+*.exe, *.dll, *.pck
+*.apk, *.aab, *.ipa
+*.zip, *.7z
